@@ -1,0 +1,127 @@
+- name: Clone EpicBook repository
+  git:
+    repo: "https://github.com/pravinmishraaws/theepicbook.git"
+    dest: /var/www/epicbook
+    version: main
+    force: yes
+  become: yes
+
+- name: Ensure Node.js 20 via NVM is installed
+  become: yes
+  become_user: ec2-user
+  shell: |
+    export NVM_DIR="$HOME/.nvm"
+    # Install NVM if not present
+    if [ ! -s "$NVM_DIR/nvm.sh" ]; then
+      curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+    fi
+    # Load NVM
+    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+    # Install Node 20 if not already installed
+    if ! nvm list | grep -q "v20"; then
+      nvm install 20
+      nvm alias default 20
+    fi
+    node -v
+    npm -v
+  args:
+    executable: /bin/bash
+
+
+- name: Install MariaDB 10.5 server
+  dnf:
+    name: mariadb105-server
+    state: present
+  become: yes
+
+- name: Start and enable MariaDB
+  systemd:
+    name: mariadb
+    state: started
+    enabled: yes
+  become: yes
+
+- name: Install Python 3 and pip
+  dnf:
+    name:
+      - python3
+      - python3-pip
+    state: present
+  become: yes
+
+- name: Install PyMySQL
+  pip:
+    name: PyMySQL
+    executable: pip3
+  become: yes
+
+- name: Drop bookstore database if it exists
+  shell: "mysql -u root -pdemo1234 -e 'DROP DATABASE IF EXISTS bookstore;'"
+  become: yes
+
+- name: Create bookstore database
+  shell: "mysql -u root -pdemo1234 -e 'CREATE DATABASE bookstore;'"
+  become: yes
+
+- name: Run DB schema
+  shell: "mysql -u root -pdemo1234 bookstore < /var/www/epicbook/db/BuyTheBook_Schema.sql"
+  become: yes
+
+- name: Run DB seeds
+  shell: "mysql -u root -pdemo1234 bookstore < {{ item }}"
+  loop:
+    - /var/www/epicbook/db/author_seed.sql
+    - /var/www/epicbook/db/books_seed.sql
+  become: yes
+
+- name: Install Node.js dependencies
+  npm:
+    path: /var/www/epicbook
+    state: present
+  become: yes
+
+- name: Create EpicBook start wrapper script
+  copy:
+    dest: /home/ec2-user/start-epicbook.sh
+    mode: '0755'
+    owner: ec2-user
+    group: ec2-user
+    content: |
+      #!/bin/bash
+      export NVM_DIR="$HOME/.nvm"
+      [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+      cd /var/www/epicbook
+      npm start
+  become: yes
+
+- name: Create systemd service file for EpicBook
+  copy:
+    dest: /etc/systemd/system/epicbook.service
+    content: |
+      [Unit]
+      Description=EpicBook Node.js App
+      After=network.target
+
+      [Service]
+      Type=simple
+      User=ec2-user
+      WorkingDirectory=/var/www/epicbook
+      ExecStart=/home/ec2-user/start-epicbook.sh
+      Restart=on-failure
+      Environment=NODE_ENV=development
+
+      [Install]
+      WantedBy=multi-user.target
+  become: yes
+
+- name: Reload systemd daemon
+  systemd:
+    daemon_reload: yes
+  become: yes
+
+- name: Enable and start EpicBook service
+  systemd:
+    name: epicbook
+    enabled: yes
+    state: started
+  become: yes

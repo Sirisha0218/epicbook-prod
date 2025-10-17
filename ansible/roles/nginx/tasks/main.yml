@@ -1,0 +1,20 @@
+- name: Install Nginx
+  dnf:
+    name: nginx
+    state: present
+  become: yes
+
+- name: Start and enable Nginx
+  systemd:
+    name: nginx
+    state: started
+    enabled: true
+
+
+- name: Deploy Nginx configuration for EpicBook
+  template:
+    src: epicbook.conf.j2
+    dest: /etc/nginx/conf.d/epicbook.conf
+  notify:
+    - Reload Nginx
+  become: yes

@@ -1,0 +1,19 @@
+- name: Update all packages
+  dnf:
+    name: '*'
+    state: latest
+  become: yes
+
+- name: Install essential packages
+  dnf:
+    name:
+      - git
+      - wget
+      - tar
+      - unzip
+      - gcc
+      - make
+      - policycoreutils-python-utils
+      - firewalld
+    state: present
+  become: yes

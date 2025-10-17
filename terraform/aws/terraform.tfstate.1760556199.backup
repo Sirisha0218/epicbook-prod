@@ -1,0 +1,273 @@
+{
+  "version": 4,
+  "terraform_version": "1.13.3",
+  "serial": 28,
+  "lineage": "dc189892-606d-fdbd-69bc-68d3a9f7b549",
+  "outputs": {
+    "admin_user": {
+      "value": "ubuntu",
+      "type": "string"
+    },
+    "public_ip": {
+      "value": "54.226.145.209",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "web",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 2,
+          "attributes": {
+            "ami": "ami-0b0dcb5067f052a63",
+            "arn": "arn:aws:ec2:us-east-1:018858880870:instance/i-0793dffe7b3933483",
+            "associate_public_ip_address": true,
+            "availability_zone": "us-east-1d",
+            "capacity_reservation_specification": [
+              {
+                "capacity_reservation_preference": "open",
+                "capacity_reservation_target": []
+              }
+            ],
+            "cpu_options": [
+              {
+                "amd_sev_snp": "",
+                "core_count": 1,
+                "threads_per_core": 2
+              }
+            ],
+            "credit_specification": [
+              {
+                "cpu_credits": "unlimited"
+              }
+            ],
+            "disable_api_stop": false,
+            "disable_api_termination": false,
+            "ebs_block_device": [],
+            "ebs_optimized": false,
+            "enable_primary_ipv6": null,
+            "enclave_options": [
+              {
+                "enabled": false
+              }
+            ],
+            "ephemeral_block_device": [],
+            "force_destroy": false,
+            "get_password_data": false,
+            "hibernation": false,
+            "host_id": "",
+            "host_resource_group_arn": null,
+            "iam_instance_profile": "",
+            "id": "i-0793dffe7b3933483",
+            "instance_initiated_shutdown_behavior": "stop",
+            "instance_lifecycle": "",
+            "instance_market_options": [],
+            "instance_state": "running",
+            "instance_type": "t3.micro",
+            "ipv6_address_count": 0,
+            "ipv6_addresses": [],
+            "key_name": "epicbook-key",
+            "launch_template": [],
+            "maintenance_options": [
+              {
+                "auto_recovery": "default"
+              }
+            ],
+            "metadata_options": [
+              {
+                "http_endpoint": "enabled",
+                "http_protocol_ipv6": "disabled",
+                "http_put_response_hop_limit": 1,
+                "http_tokens": "optional",
+                "instance_metadata_tags": "disabled"
+              }
+            ],
+            "monitoring": false,
+            "network_interface": [],
+            "outpost_arn": "",
+            "password_data": "",
+            "placement_group": "",
+            "placement_group_id": "",
+            "placement_partition_number": 0,
+            "primary_network_interface": [
+              {
+                "delete_on_termination": true,
+                "network_interface_id": "eni-0ef9d64f9a7f2cc44"
+              }
+            ],
+            "primary_network_interface_id": "eni-0ef9d64f9a7f2cc44",
+            "private_dns": "ip-172-31-16-158.ec2.internal",
+            "private_dns_name_options": [
+              {
+                "enable_resource_name_dns_a_record": false,
+                "enable_resource_name_dns_aaaa_record": false,
+                "hostname_type": "ip-name"
+              }
+            ],
+            "private_ip": "172.31.16.158",
+            "public_dns": "ec2-54-226-145-209.compute-1.amazonaws.com",
+            "public_ip": "54.226.145.209",
+            "region": "us-east-1",
+            "root_block_device": [
+              {
+                "delete_on_termination": true,
+                "device_name": "/dev/xvda",
+                "encrypted": false,
+                "iops": 100,
+                "kms_key_id": "",
+                "tags": {},
+                "tags_all": {},
+                "throughput": 0,
+                "volume_id": "vol-07f0286c953c8f083",
+                "volume_size": 8,
+                "volume_type": "gp2"
+              }
+            ],
+            "secondary_private_ips": [],
+            "security_groups": [
+              "epicbook-sg"
+            ],
+            "source_dest_check": true,
+            "spot_instance_request_id": "",
+            "subnet_id": "subnet-06692aad2753463ea",
+            "tags": {
+              "Name": "epicbook-web"
+            },
+            "tags_all": {
+              "Name": "epicbook-web"
+            },
+            "tenancy": "default",
+            "timeouts": null,
+            "user_data": null,
+            "user_data_base64": null,
+            "user_data_replace_on_change": false,
+            "volume_tags": null,
+            "vpc_security_group_ids": [
+              "sg-079f8b5a10ff2bd12"
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "018858880870",
+            "id": "i-0793dffe7b3933483",
+            "region": "us-east-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMCwicmVhZCI6OTAwMDAwMDAwMDAwLCJ1cGRhdGUiOjYwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMiJ9",
+          "dependencies": [
+            "aws_key_pair.epicbook_key",
+            "aws_security_group.web_sg"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_key_pair",
+      "name": "epicbook_key",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:018858880870:key-pair/epicbook-key",
+            "fingerprint": "ba:b8:38:1f:57:af:97:1d:0a:de:25:ca:e8:28:e0:33",
+            "id": "epicbook-key",
+            "key_name": "epicbook-key",
+            "key_name_prefix": "",
+            "key_pair_id": "key-0778e1529ddaf53d5",
+            "key_type": "rsa",
+            "public_key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDGa8wt3bUcS1mKmUux6aG6U5yKU9tobmF6IXCyBNHPj4nacBsyR0OW0YUTIqyQQURic51w3Y+EwCKab0RYoxBCRd1TuSpyoOOlibA9NQa/Ff568RF9D1sQwk69Bw1iK8VF0IfcGrYz4KbI7MHuOr6uiF8WlveJ3q0DlWnixAsfZ21xbW/mgU5jvO6fDMqxdqRmYPC+kCHs2ystx++6m3Pf8F6QZhq5jR7AxHLn5gruY5DvFiNRLpCM4EFzNXUlkfTtfA/t0pRD8n53UJiqJ68Edn/4+AkZQPll4A+rVwdvtr/xkj5EMxSDENI+OxWCN8pD+luamo9oonfpEI3AiT/cXVyN5fIIMNZ3TR2JlRQtPeU57EY5v2ClZIULBl+NoXWncCfqMK11KAigTlHMBfTmqa7EFSa8HA8DIsAvFyRQiVj6usTKMahudHsS6YEsdmFkKez9MgLLOUJQ8iCN+zmxSO/u5IqOKm7//+dS2j+09EV+jMUsn3M42IMglBN51iKgZx5m6imZMpSwxBT4SZSdtcwMv0k4OwX+yizqaPC3vzHA4rSQ1Szxo3J2n+VJMNfm/Duo9lhXTakDmVyuCIbnNb8J1Pb4xlUpeB1byYVHRtvT3OWA9Kl9ooLMt+SwXLOnkq2tCCUDQlpuSvYAG4/vvfoTt4CBX+m366DwgKT6mw== aws-key",
+            "region": "us-east-1",
+            "tags": null,
+            "tags_all": {}
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "web_sg",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:018858880870:security-group/sg-079f8b5a10ff2bd12",
+            "description": "Allow SSH \u0026 HTTP",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "id": "sg-079f8b5a10ff2bd12",
+            "ingress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 22,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 22
+              },
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 80,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 80
+              }
+            ],
+            "name": "epicbook-sg",
+            "name_prefix": "",
+            "owner_id": "018858880870",
+            "region": "us-east-1",
+            "revoke_rules_on_delete": false,
+            "tags": {},
+            "tags_all": {},
+            "timeouts": null,
+            "vpc_id": "vpc-071997b28c722680a"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "018858880870",
+            "id": "sg-079f8b5a10ff2bd12",
+            "region": "us-east-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0="
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}
